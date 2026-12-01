@@ -124,11 +124,11 @@ namespace Mars
             for (int i = 0; i < network.E_error_avr.Length; i++)
                 chartAvgError.Series[0].Points.AddY(network.E_error_avr[i]);
 
-            MessageBox.Show(
-                "Обучение успешно завершено.",
-                "Обучение",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            //MessageBox.Show(
+            //    "Обучение успешно завершено.",
+            //    "Обучение",
+            //    MessageBoxButtons.OK,
+            //    MessageBoxIcon.Information);
         }
 
         // обработчик события клика кнопки "тестировать"

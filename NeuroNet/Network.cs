@@ -129,7 +129,7 @@ namespace Mars.NeuroNet
                         tmpSumError += errors[x] * errors[x] / 2;
                     }
                     // вычисление кросс-энтропии для текущего тестового образа
-                    int correctClass = (int)input_layer.TrainSet[i, 0]; // номер правильного класса
+                    int correctClass = (int)input_layer.TestSet[i, 0]; // номер правильного класса
                     tmpSumError = -Math.Log(Math.Max(fact[correctClass], 1e-12));
 
                     // суммарное значение энергии ошибки k-ой эпохи
