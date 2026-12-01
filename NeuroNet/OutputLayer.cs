@@ -1,4 +1,4 @@
-﻿using System.Runtime.Remoting;
+﻿using System;
 
 namespace Mars.NeuroNet
 {
@@ -9,11 +9,25 @@ namespace Mars.NeuroNet
         // прямой проход
         public override void Recognize(Network net, Layer nextLayer)
         {
-            double e_sum = 0;
+            double max = neurons[0].Output;
+
+            for (int i = 1; i < neurons.Length; i++)
+                if (neurons[i].Output > max)
+                    max = neurons[i].Output;
+
+            double sum = 0; // переменная для хранения суммы экспонент
+            double[] expValues = new double[neurons.Length]; // массив для временного хранения экспонент выходных значений
+
+
             for (int i = 0; i < neurons.Length; i++)
-                e_sum += neurons[i].Output;
+            {
+                expValues[i] = Math.Exp(neurons[i].Output - max); // вычитаем максимальное значение перед вычислением экспоненты
+                sum += expValues[i]; // накапливаем сумму всех экспонент
+
+            }
+
             for (int i = 0; i < neurons.Length; i++)
-                net.Fact[i] = neurons[i].Output / e_sum;
+                net.Fact[i] = expValues[i] / sum; // нормализуем полученные значения
         }
 
         // обратный проход

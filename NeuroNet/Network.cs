@@ -1,4 +1,6 @@
-﻿namespace Mars.NeuroNet
+﻿using System;
+
+namespace Mars.NeuroNet
 {
     class Network
     {
@@ -34,7 +36,7 @@
         {
             input_layer = new InputLayer(NetworkMode.Train); // инициализация входного слоя для формирования множества обучающих образов
 
-            int epoches = 100;     // количество эпох обучения
+            int epoches = 10;     // количество эпох обучения
             double tmpSumError;   // временная переменная сумма ошибки
             double[] errors;      // вектор (массив) сигнала ошибки выходного слоя
             double[] temp_gsums1; // вектор градиента 1-го скрытого слоя
@@ -53,21 +55,26 @@
                         tmpTrain[j] = input_layer.TrainSet[i, j + 1];
 
                     // прямой проход обучающего образа
-                    ForwardPass(tmpTrain); 
+                    ForwardPass(tmpTrain);
 
                     // вычисление ошибки по итерации
                     tmpSumError = 0; // для каждого обучающего образа среднее значение ошибки этого образа обнуляется
                     errors = new double[fact.Length]; // переопределение массива сигнала ошибки выходного слоя
+
                     for (int x = 0; x < errors.Length; x++)
                     {
                         if (x == input_layer.TrainSet[i, 0]) // если номер выходного нейрона совпадает с желаемым откликом
                             errors[x] = 1.0 - fact[x];
                         else
                             errors[x] = -fact[x]; // errors[x] = 0.0 - net.fact[x];
-
-                        tmpSumError += errors[x] * errors[x] / 2;
                     }
-                    e_error_avr[k] += tmpSumError / errors.Length; // суммарное значение энергии ошибки k-ой эпохи
+
+                    // вычисление кросс-энтропии для текущего обучающего образа
+                    int correctClass = (int)input_layer.TrainSet[i, 0]; // номер правильного класса
+                    tmpSumError = -Math.Log(Math.Max(fact[correctClass], 1e-12));
+
+                    // суммарное значение энергии ошибки k-ой эпохи
+                    e_error_avr[k] += tmpSumError;
 
                     // обратный проход и коррекция весов
                     temp_gsums2 = output_layer.BackwardsPass(errors);
@@ -121,7 +128,12 @@
 
                         tmpSumError += errors[x] * errors[x] / 2;
                     }
-                    e_error_avr[k] += tmpSumError / errors.Length; // суммарное значение энергии ошибки k-ой эпохи
+                    // вычисление кросс-энтропии для текущего тестового образа
+                    int correctClass = (int)input_layer.TrainSet[i, 0]; // номер правильного класса
+                    tmpSumError = -Math.Log(Math.Max(fact[correctClass], 1e-12));
+
+                    // суммарное значение энергии ошибки k-ой эпохи
+                    e_error_avr[k] += tmpSumError;
                 }
                 e_error_avr[k] /= input_layer.TestSet.GetLength(0); // среднее значение энергии ошибки одной эпохи
             }

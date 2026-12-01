@@ -44,8 +44,7 @@ namespace Mars.NeuroNet
                     break;
 
                 case NeuronType.Output:
-                    output = Logistic(sum);
-                    //derivative = LogisticDerivative(output);
+                    output = sum;
                     break;
             }
         }

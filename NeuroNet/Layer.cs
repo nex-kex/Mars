@@ -13,9 +13,11 @@ namespace Mars.NeuroNet
         protected int numOfNeurons;     // число нейронов слоя
         protected int numOfPrevNeurons; // число нейронов прошлого слоя
         protected Neuron[] neurons;     // массив нейронов
-        protected const double learningRate = 0.15; // скорость обучения
-        protected const double momentum = 0.1;      // момент
-        protected double[,] lastDeltaWeights;       // веса
+        protected const double learningRate = 0.18;  // скорость обучения нейронной сети
+        protected const double momentum = 0.8;       // коэффициент инерции при изменении весов
+        protected double[,] lastDeltaWeights;        // веса
+
+        private static readonly Random random = new Random(); // общий генератор случайных чисел для всех слоев сети
 
         // Свойства
         public double[] Data // передача входных данных на нейроны слоя и активация нейрона
@@ -112,26 +114,24 @@ namespace Mars.NeuroNet
                         MessageBoxButtons.OK,
                         MessageBoxIcon.Warning);
 
-                    Random random = new Random(); // генератор случайных чисел
-
                     // инициализация исходных значений синаптических весов нейронного слоя
-                    double tmpRatio; // коэффициент - стандартное отклонение распределения
-                    double tmpShift; // смещение - среднее распределения
+                    double tmpRatio; // коэффициент - стандартное отклонение случайно генерируемых весов
                     double[] tmpArr = new double[numOfPrevNeurons + 1]; // массив весов одного нейрона
                     tmpStrWeights = new string[numOfNeurons];           // массив строк синаптических весов
 
                     for (int i = 0; i < numOfNeurons; i++) // цикл перебора нейронов в слое
                     {
-                        tmpRatio = Math.Sqrt(Math.Sqrt(1.0 / numOfPrevNeurons)); // n^(-1/4)
-                        tmpShift = 0.0;                                          // среднее = 0
+                        tmpRatio = Math.Sqrt(2.0 / (numOfPrevNeurons + numOfNeurons));
+                        tmpArr[0] = 0.0;
+                        weights[i, 0] = 0.0;
 
-                        for (int j = 0; j < numOfPrevNeurons + 1; j++)
+                        for (int j = 1; j < numOfPrevNeurons + 1; j++)
                         {
                             double u1 = 1.0 - random.NextDouble(); // рандомное число из (0, 1]
                             double u2 = 1.0 - random.NextDouble();
                             double z = Math.Sqrt(-2.0 * Math.Log(u1)) * Math.Cos(2.0 * Math.PI * u2);
 
-                            tmpArr[j] = tmpShift + tmpRatio * z;
+                            tmpArr[j] = tmpRatio * z;
                             weights[i, j] = tmpArr[j]; // сохранение в массив весов
                         }
 
