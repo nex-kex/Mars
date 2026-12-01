@@ -13,8 +13,8 @@ namespace Mars.NeuroNet
         protected int numOfNeurons;     // число нейронов слоя
         protected int numOfPrevNeurons; // число нейронов прошлого слоя
         protected Neuron[] neurons;     // массив нейронов
-        protected const double learningRate = 0.2;   // скорость обучения нейронной сети
-        protected const double momentum = 0.3;       // коэффициент инерции при изменении весов
+        protected const double learningRate = 0.384; // скорость обучения нейронной сети
+        protected const double momentum = 0.202;     // коэффициент инерции при изменении весов
         protected double[,] lastDeltaWeights;        // веса
 
         private static readonly Random random = new Random(); // общий генератор случайных чисел для всех слоев сети

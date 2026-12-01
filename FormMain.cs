@@ -137,7 +137,10 @@ namespace Mars
             network.Test();
 
             for (int i = 0; i < network.E_error_avr.Length; i++)
-                chartAvgError.Series[0].Points.AddY(network.E_error_avr[i]);
+            {
+                int idx = chartAvgError.Series[0].Points.AddY(network.E_error_avr[i]); // AddY возвращает индекс добавленной точки
+                chartAvgError.Series[0].Points[idx].Color = Color.OrangeRed;           // цвет участка линии тестирования
+            }
 
             //MessageBox.Show("Тестирование успешно завершено.", "Информация",
             //    MessageBoxButtons.OK, MessageBoxIcon.Information);
