@@ -25,7 +25,12 @@ namespace Mars.NeuroNet
         // прямой проход сети
         public void ForwardPass(double[] netInput)
         {
-            hidden_layer1.Data = netInput;
+            // центрирование входа: пиксели {0,1} -> {-1,+1} (ускоряет обучение сигмоидных слоёв)
+            double[] x = new double[netInput.Length]; // центрированный входной образ
+            for (int i = 0; i < x.Length; i++)
+                x[i] = 2.0 * netInput[i] - 1.0;
+
+            hidden_layer1.Data = x; // передача центрированного образа на первый скрытый слой
             hidden_layer1.Recognize(null, hidden_layer2);
             hidden_layer2.Recognize(null, output_layer);
             output_layer.Recognize(this, null);
